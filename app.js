@@ -16,6 +16,9 @@ let recordedChunks = [];
 let recording = false;
 let recordStart = 0;
 let recordTimer = null;
+let lastRecordingUrl = null;
+let replayEl = null;
+let replayWrap = null;
 
 const pitchHistory = [];
 let lastMidi = -1;
@@ -272,15 +275,14 @@ function toggleRecording() {
     };
     mediaRecorder.onstop = () => {
       const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'singing-recording.webm';
-      a.click();
-      URL.revokeObjectURL(url);
+      if (lastRecordingUrl) URL.revokeObjectURL(lastRecordingUrl);
+      lastRecordingUrl = URL.createObjectURL(blob);
+      replayEl.src = lastRecordingUrl;
+      replayWrap.hidden = false;
     };
     mediaRecorder.start();
     recording = true;
+    replayEl.pause();
     recordStart = Date.now();
     recordBtn.classList.add('recording');
     recordBtn.innerHTML = '&#9632; Stop &amp; download';
@@ -312,6 +314,8 @@ function init() {
   recordBtn = document.getElementById('record-btn');
   recordStatus = document.getElementById('record-status');
   recordTimeEl = document.getElementById('record-time');
+  replayEl = document.getElementById('replay');
+  replayWrap = document.getElementById('replay-wrap');
 
   buildPiano();
 
