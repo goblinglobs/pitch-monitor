@@ -1,6 +1,6 @@
 # Vocal Pitch Monitor
 
-A free, fully client-side vocal pitch monitor inspired by [Singing Carrots](https://singingcarrots.com/pitch-monitor). Sing or play into your microphone and see the detected note in real time on an interactive piano, with a cents-accuracy bar showing flat/sharp intonation.
+A free, fully client-side vocal pitch monitor. Sing or play into your microphone and see the detected note in real time on an interactive piano, with a cents-accuracy bar showing flat/sharp intonation.
 
 ## Run
 
