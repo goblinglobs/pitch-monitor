@@ -8,27 +8,10 @@
 </head>
 <body>
 
-<div id="launch-modal" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-mic" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e8442e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-        <path d="M5 10a7 7 0 0 0 14 0"></path>
-        <line x1="12" y1="17" x2="12" y2="21"></line>
-        <line x1="8" y1="21" x2="16" y2="21"></line>
-      </svg>
-    </div>
-    <h2>Launching pitch detector...</h2>
-    <p>We will display the notes you sing or play on our interactive piano.<br>
-       To detect the notes, we will need access to your microphone.</p>
-    <button id="mic-ok-btn" class="btn-primary">Ok</button>
-    <p id="mic-error" class="mic-error" hidden>Microphone access was denied or is unavailable.<br>Please allow microphone access in your browser and reload the page.</p>
-  </div>
-</div>
-
 <main class="container">
   <h1>Vocal Pitch Monitor</h1>
   <p class="subtitle">Just sing anything... and see it!</p>
+  <p id="mic-error" class="mic-error" hidden>Microphone access was denied or is unavailable. Please allow microphone access in your browser and reload the page.</p>
 
   <button id="record-btn" class="btn-record" disabled>&#9679; Record your singing</button>
   <span id="record-status" class="record-status" hidden>Recording... <span id="record-time">0:00</span></span>

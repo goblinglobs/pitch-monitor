@@ -259,7 +259,6 @@ async function initAudio() {
   analyser.node.smoothingTimeConstant = 0;
   source.connect(analyser.node);
 
-  document.getElementById('launch-modal').classList.add('hidden');
   recordBtn.disabled = false;
   detectLoop();
 }
@@ -324,7 +323,7 @@ function init() {
   resize();
   window.addEventListener('resize', resize);
 
-  document.getElementById('mic-ok-btn').addEventListener('click', initAudio);
+  initAudio();
   recordBtn.addEventListener('click', toggleRecording);
 }
 

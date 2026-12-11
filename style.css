@@ -11,65 +11,10 @@ body {
   min-height: 100vh;
 }
 
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-}
-
-.modal-overlay.hidden {
-  display: none;
-}
-
-.modal {
-  background: #fff;
-  border-radius: 12px;
-  padding: 32px 36px;
-  max-width: 420px;
-  text-align: center;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-}
-
-.modal-mic {
-  margin-bottom: 12px;
-}
-
-.modal h2 {
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-
-.modal p {
-  font-size: 14px;
-  color: #555;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
 .mic-error {
-  color: #c62828 !important;
+  color: #c62828;
   font-size: 13px;
-}
-
-.btn-primary {
-  background: #e8442e;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 32px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.btn-primary:hover {
-  background: #d13a25;
+  margin-bottom: 12px;
 }
 
 .container {
