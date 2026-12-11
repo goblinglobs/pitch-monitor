@@ -295,22 +295,3 @@ h1 {
   color: #777;
   line-height: 1.6;
 }
-
-.cta {
-  margin-top: 36px;
-}
-
-.cta p {
-  font-size: 15px;
-  color: #444;
-  margin-bottom: 6px;
-}
-
-.cta-strong {
-  font-weight: 700;
-  font-size: 17px !important;
-}
-
-.btn-cta {
-  margin-top: 14px;
-}
