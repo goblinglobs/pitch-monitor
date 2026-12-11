@@ -285,7 +285,7 @@ function toggleRecording() {
     replayEl.pause();
     recordStart = Date.now();
     recordBtn.classList.add('recording');
-    recordBtn.innerHTML = '&#9632; Stop &amp; download';
+    recordBtn.innerHTML = '&#9632; Stop';
     recordStatus.hidden = false;
     recordTimer = setInterval(() => {
       const s = Math.floor((Date.now() - recordStart) / 1000);
