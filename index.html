@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vocal Pitch Monitor (Free Online Pitch Detector &amp; Voice Tuner)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%234169E1'/%3E%3Cpath d='M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z' fill='%23fff' transform='translate(3 3) scale(0.75)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,6 +12,12 @@
 <main class="container">
   <h1>Vocal Pitch Monitor</h1>
   <p class="subtitle">Just sing anything... and see it!</p>
+
+  <div class="mode-toggle">
+    <button id="mode-monitor" class="mode-btn" type="button">Monitor</button>
+    <button id="mode-train" class="mode-btn active" type="button">Train</button>
+  </div>
+
   <p id="mic-error" class="mic-error" hidden>Microphone access was denied or is unavailable. Please allow microphone access in your browser and reload the page.</p>
 
   <button id="record-btn" class="btn-record" disabled>&#9679; Record your singing</button>
@@ -19,6 +26,79 @@
     <span class="replay-label">Last take:</span>
     <audio id="replay" controls></audio>
   </div>
+
+  <section id="train-panel" class="train-panel">
+    <div class="train-controls">
+      <span id="train-status" class="train-status">Pick a target key or press Random</span>
+      <div class="train-buttons">
+        <button id="random-btn" class="btn-train" type="button" disabled>Random target</button>
+        <button id="next-btn" class="btn-train" type="button" hidden>Next note</button>
+      </div>
+    </div>
+    <div id="hold-bar" class="hold-bar" hidden><div id="hold-bar-fill" class="hold-bar-fill"></div></div>
+    <div id="train-result" class="train-result" hidden></div>
+    <div id="train-stats" class="train-stats"></div>
+    <details class="train-settings">
+      <summary>Settings</summary>
+      <div class="settings-grid">
+        <label>Tolerance
+          <select id="set-tolerance">
+            <option value="5" selected>&plusmn;5&cent;</option>
+            <option value="12">&plusmn;12&cent;</option>
+            <option value="25">&plusmn;25&cent;</option>
+          </select>
+        </label>
+        <label>Reference tone
+          <select id="set-tonelen">
+            <option value="0.5">0.5 s</option>
+            <option value="1" selected>1 s</option>
+            <option value="2">2 s</option>
+          </select>
+        </label>
+        <label>Hold length
+          <select id="set-holdlen">
+            <option value="2">2 s</option>
+            <option value="3" selected>3 s</option>
+            <option value="5">5 s</option>
+          </select>
+        </label>
+        <label>Tone
+          <select id="set-toneon">
+            <option value="on" selected>on</option>
+            <option value="off">off</option>
+          </select>
+        </label>
+        <label>Sound
+          <select id="set-refsound">
+            <option value="voice" selected>voice</option>
+            <option value="piano">piano</option>
+            <option value="sine">sine</option>
+          </select>
+        </label>
+        <label>Next target
+          <select id="set-autonext">
+            <option value="manual" selected>manual</option>
+            <option value="auto">auto</option>
+          </select>
+        </label>
+        <div class="range-setting">
+          <span>Range</span>
+          <button id="range-low-btn" class="btn-range" type="button">C3</button>
+          <span>&ndash;</span>
+          <button id="range-high-btn" class="btn-range" type="button">C5</button>
+        </div>
+        <div class="range-setting">
+          <span>History</span>
+          <button id="export-btn" class="btn-range" type="button">Export</button>
+          <button id="import-btn" class="btn-range" type="button">Import</button>
+          <button id="clear-history-btn" class="btn-range" type="button">Clear</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <p class="settings-hint">Range buttons arm a picker: click one, then click a piano key to set that end of the range.</p>
+      <p class="settings-hint">Attempt history is saved in this browser. Export it to a JSON file for backup; Import merges a backup file (existing entries win on duplicates).</p>
+    </details>
+  </section>
 
   <div class="pitch-zone">
     <span class="mic-icon" aria-hidden="true">
@@ -56,6 +136,54 @@
     <canvas id="pitch-trail" class="pitch-trail" height="150"></canvas>
     <div id="key-tooltip" class="key-tooltip" hidden></div>
   </div>
+
+  <details class="train-history" id="train-history-details">
+    <summary>History</summary>
+    <div class="history-section">
+      <div class="history-heading">This session</div>
+      <div class="history-list">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th title="Local time the attempt finished. One row per finished attempt this session, in the order you sang them.">Time</th>
+              <th title="The target note of the exercise. If Attack says 'wrong note', you landed on a different pitch class than this.">Note</th>
+              <th title="Signed attack error in cents: (sung &minus; target) &times; 100. Negative = flat, positive = sharp; a wrong note appears as a large value like +700&cent;. Color: green within your display tolerance, amber &le; 12&cent;, red beyond.">Attack</th>
+              <th id="session-hold-head" title="% of your voiced hold time that stayed within &plusmn;tol&cent; of the target (tol = your display tolerance setting). 100% means a perfectly steady hold.">Hold &plusmn;5&cent;</th>
+            </tr>
+          </thead>
+          <tbody id="session-list"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="history-section">
+      <div class="history-heading">Per day <span class="history-note">(all saved attempts)</span></div>
+      <div class="history-list">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th title="Local calendar day, newest first. Every saved attempt from that day is aggregated into the row.">Day</th>
+              <th title="Finished attempts that day ('&middot; k wrong' = how many were wrong notes). More attempts make the other columns more reliable.">Attempts</th>
+              <th title="Mean signed attack error over correct-note attempts only: negative = you tended flat that day, positive = sharp, 0 = no habit. Wrong notes are excluded &mdash; a mistake is not a habit. Use it to spot a systematic tendency worth fixing.">Bias</th>
+              <th title="Median of the day's |attack error| &mdash; your typical error size. Median rather than mean, so one wild wrong note can't inflate it. Lower = more accurate attacks.">Med |&cent;|</th>
+              <th title="% of the day's attempts that landed within &plusmn;5&cent; of the target (the just-noticeable threshold, fixed regardless of settings). Your dead-on rate &mdash; higher = more consistent attacks.">&plusmn;5&cent;</th>
+              <th id="day-hold-head" title="Average of the day's per-attempt hold percentages within &plusmn;tol&cent; (tol = display tolerance). How steady your holds were, on average.">Hold &plusmn;5&cent;</th>
+              <th title="Best run of consecutive dead-on attacks (within fixed &plusmn;5&cent;) that day. The day boundary resets it.">Streak</th>
+            </tr>
+          </thead>
+          <tbody id="day-list"></tbody>
+        </table>
+      </div>
+      <div class="chart-controls">
+        <label title="Plots the per-day table above. 'Median |attack|': one bar per day, lower is better (green &le;5&cent; / amber &le;12&cent; / red beyond). 'Hold &plusmn;5/&plusmn;12/&plusmn;25': three lines, higher is steadier &mdash; the gap between the &plusmn;25&cent; and &plusmn;5&cent; lines shows how much you wobble around the note.">Chart
+          <select id="chart-metric">
+            <option value="attack" selected>Median |attack| (&cent;)</option>
+            <option value="hold">Hold &plusmn;5/&plusmn;12/&plusmn;25 (avg %)</option>
+          </select>
+        </label>
+      </div>
+      <canvas id="day-chart" class="day-chart" height="120"></canvas>
+    </div>
+  </details>
 
   <div class="footnotes">
     <p>(*) &plusmn;5&#162; is considered a just interval, barely noticeable even by most trained ears.</p>
