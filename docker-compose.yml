@@ -1,1 +1,10 @@
-[object Object]
+# For local builds on the home server:
+#   docker compose up -d --build
+# When pulling the published image instead, replace `build: .` with:
+#   image: ghcr.io/goblinglobs/pitch-monitor:latest
+services:
+  pitch-monitor:
+    build: .
+    ports:
+      - "8080:80"
+    restart: unless-stopped

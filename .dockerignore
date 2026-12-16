@@ -1,1 +1,8 @@
-[object Object]
+.git
+.gitignore
+*.md
+decisions/
+previews/
+Dockerfile
+.dockerignore
+docker-compose.yml
