@@ -32,7 +32,6 @@ it that way. Nothing may leave the device (no network calls, no analytics).
   display-only. Streak is fixed at ±5¢. See `decisions/002`.
 - History export schema (`version: 1`) is defined in the plan and
   `decisions/004` — new stored fields must be added there too.
-- `previews/` holds reference-sound WAVs; regenerate with `previews/gen.py`.
 - Do not commit unless asked.
 
 ## Verifying changes

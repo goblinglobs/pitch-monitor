@@ -62,4 +62,3 @@ and which score is highlighted — never the stored scores.
   train-mode exercise state machine and scoring
 - `TRAINING_MODE_PLAN.md` — agreed plan for the train mode (source of truth)
 - `decisions/` — decision records: what was decided and why
-- `previews/` — sample reference sounds (WAV) and the generator script
